@@ -1,15 +1,23 @@
 :root {
-    --color-fg: #eeeeee;
     --color-bg1: #131313;
-    --color-bg2: #142622;
-    --color-bgt: #1e1e1e7f;
+    --color-bg2: #1c1d1e;
     --color-border: #eeeeee6c;
+    --color-fg: #eeeeee;
     --color-accent: #ff306d;
-    --color-footer: #afafaf4d;
+    --color-footer: #b0b0b074;
+    --color-stars: #afafaf5e;
+    --gradient-title: linear-gradient(to right, #44b8db, #9febd3);
 }
 
 @font-face {
-    font-family: 'Outfit';
+    font-family: 'Kode Mono', monospace;
+    src: url('/assets/fonts/kode-mono/kode-mono.woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit', sans-serif;
     src: url('/assets/fonts/outfit/outfit.woff2');
     font-weight: 100 900;
     font-display: swap;
@@ -20,9 +28,9 @@ body {
     width: 100svw;
     height: 100svh;
     overflow: hidden;
-    background: radial-gradient(circle at top left, var(--color-bg1) 60%, var(--color-bg2));
+    background: var(--color-bg1);
     color: var(--color-fg);
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Kode Mono', monospace;
     font-weight: 400;
     display: flex;
     flex-direction: column;
@@ -31,14 +39,14 @@ body {
 }
 
 .main-wrapper {
-    margin: 0 4svw;
+    margin: 0 6svw;
     max-height: calc(100svh - 64px);
     max-width: 1000px;
     overflow: auto;
 }
 
 main {
-    background-color: var(--color-bgt);
+    background-color: var(--color-bg2);
     border: 2px solid var(--color-border);
     border-radius: 16px;
     padding: calc(8px + 3svw);
@@ -46,7 +54,7 @@ main {
     grid-template-columns: auto auto;
     gap: 48px;
 }
-@media (max-width: 660px) {
+@media (max-width: 700px) {
     main {
         grid-template-columns: auto;
         gap: 32px;
@@ -64,6 +72,10 @@ h1 {
     font-size: 52px;
     font-weight: 650;
     letter-spacing: 3px;
+    background: var(--gradient-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .links {
@@ -87,11 +99,27 @@ h1 {
     align-items: center;
     gap: 16px;
 }
-.links > a:hover, .links > button:hover {
-    cursor: pointer;
+.links > a span, .links > button span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 0;
+    transition: text-decoration-thickness 0.2s ease-in-out;
 }
-.links i {
+.links > a i, .links > button i {
     font-size: 1.2em;
+    transition: transform 0.2s ease-in-out;
+}
+@media (hover: hover) {
+    .links > a:hover, .links > button:hover {
+        cursor: pointer;
+    }
+    .links > a:hover span, .links > button:hover span {
+        cursor: pointer;
+        text-decoration-thickness: 2px;
+    }
+    .links > a:hover i, .links > button:hover i {
+        transform: scale(1.2, 1.2);
+    }
 }
 
 .part2 {
@@ -101,9 +129,10 @@ h1 {
 }
 
 p {
-    margin: 8px 0 0 0;
+    margin: 10px 0 0 0;
     padding-bottom: 2x;
     font-size: 18px;
+    font-family: 'Outfit', sans-serif;
 }
 
 strong {
@@ -115,18 +144,6 @@ a {
 }
 a:visited {
     color: var(--color-accent);
-}
-
-footer {
-    position: fixed;
-    bottom: 4px;
-    width: 100svw;
-    text-align: center;
-    color: var(--color-footer);
-    font-size: 14px;
-}
-footer a, footer a:visited {
-    color: var(--color-footer);
 }
 
 .scrollfade {
@@ -175,4 +192,16 @@ footer a, footer a:visited {
 .scrollfade.scrollfade-attop.scrollfade-atbottom {
     -webkit-mask-image: none;
     mask-image: none;
+}
+
+footer {
+    position: fixed;
+    bottom: 4px;
+    width: 100svw;
+    text-align: center;
+    color: var(--color-footer);
+    font-size: 14px;
+}
+footer a, footer a:visited {
+    color: var(--color-footer);
 }
