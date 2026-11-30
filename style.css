@@ -72,10 +72,12 @@ h1 {
     font-size: 52px;
     font-weight: 650;
     letter-spacing: 3px;
-    background: var(--gradient-title);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    background: var(--gradient-title) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    /* without !important Dark Reader breaks the gradient */
 }
 
 .links {
