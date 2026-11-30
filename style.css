@@ -10,15 +10,15 @@
 }
 
 @font-face {
-    font-family: 'Kode Mono', monospace;
-    src: url('/assets/fonts/kode-mono/kode-mono.woff2');
+    font-family: 'Kode Mono';
+    src: url('/assets/fonts/kode-mono/kode-mono.woff2') format('woff2-variations');
     font-weight: 100 900;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Outfit', sans-serif;
-    src: url('/assets/fonts/outfit/outfit.woff2');
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/outfit.woff2') format('woff2-variations');
     font-weight: 100 900;
     font-display: swap;
 }
@@ -31,7 +31,7 @@ body {
     background: var(--color-bg1);
     color: var(--color-fg);
     font-family: 'Kode Mono', monospace;
-    font-weight: 400;
+    font-weight: 350;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -39,7 +39,7 @@ body {
 }
 
 .main-wrapper {
-    margin: 0 6svw;
+    margin: 0 5svw;
     max-height: calc(100svh - 64px);
     max-width: 1000px;
     overflow: auto;
@@ -49,7 +49,7 @@ main {
     background-color: var(--color-bg2);
     border: 2px solid var(--color-border);
     border-radius: 16px;
-    padding: calc(8px + 3svw);
+    padding: calc(16px + 3svw) calc(8px + 3svw) calc(8px + 3svw) calc(8px + 3svw);
     display: grid;
     grid-template-columns: auto auto;
     gap: 48px;
@@ -57,7 +57,7 @@ main {
 @media (max-width: 700px) {
     main {
         grid-template-columns: auto;
-        gap: 32px;
+        gap: 24px;
     }
 }
 
@@ -95,6 +95,7 @@ h1 {
     font: unset;
     text-decoration: none;
     font-size: 22px;
+    font-weight: 500;
     padding: 8px 0 8px 0;
     display: flex;
     flex-direction: row;
