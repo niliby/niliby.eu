@@ -10,15 +10,15 @@
 }
 
 @font-face {
-    font-family: 'Kode Mono';
-    src: url('/assets/fonts/kode-mono/kode-mono.woff2') format('woff2-variations');
+    font-family: 'Outfit';
+    src: url('/assets/fonts/outfit/outfit.woff2') format('woff2-variations');
     font-weight: 100 900;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Outfit';
-    src: url('/assets/fonts/outfit/outfit.woff2') format('woff2-variations');
+    font-family: 'Kode Mono';
+    src: url('/assets/fonts/kode-mono/kode-mono.woff2') format('woff2-variations');
     font-weight: 100 900;
     font-display: swap;
 }
@@ -30,7 +30,7 @@ body {
     overflow: hidden;
     background: var(--color-bg1);
     color: var(--color-fg);
-    font-family: 'Kode Mono', monospace;
+    font-family: 'Outfit', sans-serif;
     font-weight: 350;
     display: flex;
     flex-direction: column;
@@ -41,7 +41,7 @@ body {
 .main-wrapper {
     margin: 0 5svw;
     max-height: calc(100svh - 64px);
-    max-width: 1000px;
+    max-width: 700px;
     overflow: auto;
 }
 
@@ -54,7 +54,7 @@ main {
     grid-template-columns: auto auto;
     gap: 48px;
 }
-@media (max-width: 700px) {
+@media (max-width: 699.98px) {
     main {
         grid-template-columns: auto;
         gap: 24px;
@@ -69,7 +69,7 @@ main {
 
 h1 {
     margin: 0;
-    font-size: 52px;
+    font-size: 58px;
     font-weight: 650;
     letter-spacing: 3px;
     background: var(--gradient-title) !important;
@@ -92,7 +92,7 @@ h1 {
     background: unset;
     border: unset;
     color: unset;
-    font: unset;
+    font-family: 'Kode Mono', monospace;
     text-decoration: none;
     font-size: 22px;
     font-weight: 500;
@@ -135,7 +135,6 @@ p {
     margin: 10px 0 0 0;
     padding-bottom: 2x;
     font-size: 18px;
-    font-family: 'Outfit', sans-serif;
 }
 
 strong {
@@ -203,6 +202,7 @@ footer {
     width: 100svw;
     text-align: center;
     color: var(--color-footer);
+    font-family: 'Kode Mono', monospace;
     font-size: 14px;
 }
 footer a, footer a:visited {
